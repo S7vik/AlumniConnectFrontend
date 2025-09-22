@@ -121,7 +121,9 @@ const HomePage = () => {
               The ultimate platform where students and alumni come together to build careers, 
               share knowledge, and create lasting professional relationships.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+            <div
+             onClick={() => navigate('/signup')}
+             className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
               <button className="px-8 py-4 bg-gradient-to-r from-emerald-400 to-cyan-400 text-black text-lg rounded-xl hover:shadow-2xl hover:shadow-emerald-400/25 transform hover:scale-105 transition-all duration-300 flex items-center justify-center group font-semibold">
                 Get Started
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
