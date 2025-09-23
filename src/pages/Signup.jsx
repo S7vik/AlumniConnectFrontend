@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, User, BookOpen, ArrowRight, Eye, EyeOff, Upload, GraduationCap, Briefcase, Shield, Calendar, Building, ChevronLeft, Check } from 'lucide-react';
+import { signupStudent, signupAlumni } from '../api';
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -188,39 +189,56 @@ const Signup = () => {
     }
   };
 
-  const handleSubmit = async () => {
-    setIsLoading(true);
+  // const handleSubmit = async () => {
+  //   setIsLoading(true);
     
-    try {
-      // Create FormData for file upload
-      const formDataToSend = new FormData();
+  //   try {
+  //     // Create FormData for file upload
+  //     const formDataToSend = new FormData();
       
-      // Add all form fields
-      Object.keys(formData).forEach(key => {
-        if (key === 'resumeFile' && formData[key]) {
-          formDataToSend.append('resume', formData[key]);
-        } else if (key === 'skills' && formData[key]) {
-          // Convert skills string to array
-          const skillsArray = formData[key].split(',').map(skill => skill.trim()).filter(skill => skill);
-          formDataToSend.append(key, JSON.stringify(skillsArray));
-        } else {
-          formDataToSend.append(key, formData[key]);
-        }
-      });
-      
-      formDataToSend.append('role', selectedRole);
-      
-      // TODO: Replace with actual API call
-      await new Promise(resolve => setTimeout(resolve, 2000)); // Simulate API call
-      
-      // Navigate to dashboard on success
-      navigate('/dashboard');
-    } catch (error) {
-      setErrors({ general: 'Something went wrong. Please try again.' });
-    } finally {
-      setIsLoading(false);
+  //     // Add all form fields
+  //     Object.keys(formData).forEach(key => {
+  //       if (key === 'resumeFile' && formData[key]) {
+  //         formDataToSend.append('resume', formData[key]);
+  //       } else if (key === 'skills' && formData[key]) {
+  //         // Convert skills string to array
+  //         const skillsArray = formData[key].split(',').map(skill => skill.trim()).filter(skill => skill);
+  //         formDataToSend.append(key, JSON.stringify(skillsArray));
+  //       } else {
+  //         formDataToSend.append(key, formData[key]);
+  //       }
+  //     });
+
+  
+  const handleSubmit = async () => {
+  setIsLoading(true);
+
+  try {
+    const formDataToSend = new FormData();
+    Object.keys(formData).forEach(key => {
+      if (key === 'resumeFile' && formData[key]) {
+        formDataToSend.append('resume', formData[key]);
+      } else if (key === 'skills' && formData[key]) {
+        const skillsArray = formData[key].split(',').map(s => s.trim()).filter(s => s);
+        formDataToSend.append(key, JSON.stringify(skillsArray));
+      } else {
+        formDataToSend.append(key, formData[key]);
+      }
+    });
+
+    if (selectedRole === 'student') {
+      await signupStudent(formDataToSend);
+    } else if (selectedRole === 'alumni') {
+      await signupAlumni(formDataToSend);
     }
-  };
+
+    navigate('/verify-otp', { state: { email: formData.email } });
+  } catch (err) {
+    setErrors({ general: err || 'Something went wrong. Please try again.' });
+  } finally {
+    setIsLoading(false);
+  }
+}
 
   const renderStepIndicator = () => (
     <div className="flex items-center justify-center mb-8">

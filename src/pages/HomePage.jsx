@@ -183,7 +183,7 @@ const HomePage = () => {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 relative">
+      <section id='about' className="py-20 px-4 sm:px-6 lg:px-8 relative">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-violet-900/10 to-transparent"></div>
         <div className="max-w-7xl mx-auto relative">
           <div className="text-center mb-16">

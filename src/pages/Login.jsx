@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, BookOpen, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { loginUser } from '../api';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -44,26 +45,42 @@ const Login = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
     
-    if (!validateForm()) return;
+  //   if (!validateForm()) return;
     
-    setIsLoading(true);
+  //   setIsLoading(true);
     
-    try {
-      // TODO: Replace with actual API call
-      await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate API call
+  //   try {
+  //     // TODO: Replace with actual API call
+  //     await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate API call
       
-      // For now, just navigate to dashboard
-      navigate('/dashboard');
-    } catch (error) {
-      setErrors({ general: 'Invalid email or password' });
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  //     // For now, just navigate to dashboard
+  //     navigate('/dashboard');
+  //   } catch (error) {
+  //     setErrors({ general: 'Invalid email or password' });
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
 
+
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  if (!validateForm()) return;
+
+  setIsLoading(true);
+  try {
+    const data = await loginUser(formData.email, formData.password);
+    localStorage.setItem('token', data.token); // Save JWT
+    navigate('/dashboard');
+  } catch (err) {
+    setErrors({ general: err || 'Invalid email or password' });
+  } finally {
+    setIsLoading(false);
+  }
+};
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-gray-900 to-black flex items-center justify-center px-4 relative overflow-hidden">
       {/* Ambient glow effects */}
